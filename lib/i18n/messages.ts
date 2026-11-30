@@ -242,6 +242,18 @@ const messagesEn = {
       instagramHandle: '@sisepuede1.0',
     },
   },
+  runPage: {
+    eyebrow: 'NEXT RUN',
+    saveSpot: 'SAVE MY SPOT',
+    addToCalendar: 'Add to Google Calendar',
+    moreRuns: 'MORE RUNS',
+    emptyHeadline: 'NEW RUNS ARE ON THE WAY.',
+    emptyFollowBefore: 'Follow ',
+    emptyFollowAfter: ' on Instagram for dates.',
+    instagramHandle: '@sisepuede1.0',
+    imageAltFallback: 'SISE run',
+    loading: 'Loading the next run…',
+  },
 } as const;
 
 const messagesEs = {
@@ -485,6 +497,18 @@ const messagesEs = {
       button: 'Escríbenos en Instagram',
       instagramHandle: '@sisepuede1.0',
     },
+  },
+  runPage: {
+    eyebrow: 'PRÓXIMA CARRERA',
+    saveSpot: 'APARTA MI LUGAR',
+    addToCalendar: 'Agregar a Google Calendar',
+    moreRuns: 'MÁS CARRERAS',
+    emptyHeadline: 'NUEVAS CARRERAS VAN EN CAMINO.',
+    emptyFollowBefore: 'Sigue a ',
+    emptyFollowAfter: ' en Instagram para las fechas.',
+    instagramHandle: '@sisepuede1.0',
+    imageAltFallback: 'Carrera de SISE',
+    loading: 'Cargando la próxima carrera…',
   },
 } as unknown as Messages;
 

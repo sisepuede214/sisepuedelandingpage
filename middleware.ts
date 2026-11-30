@@ -6,6 +6,7 @@ import {
   preferredLocaleFromAcceptLanguage,
   type AppLocale,
 } from './lib/i18n/locale';
+import { loadRunEvents, signupUrlForRedirect } from './lib/run-events';
 
 const STATIC_FILE = /\.(?:ico|png|jpg|jpeg|svg|gif|webp|mp4|webm|woff2?|ttf|eot|txt|xml|js|map)$/i;
 
@@ -17,7 +18,7 @@ function setLocaleCookie(response: NextResponse, locale: AppLocale) {
   });
 }
 
-export function middleware(request: NextRequest) {
+export async function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
 
   if (STATIC_FILE.test(pathname)) {
@@ -28,6 +29,15 @@ export function middleware(request: NextRequest) {
   }
   if (pathname.startsWith('/api') || pathname.startsWith('/_next')) {
     return NextResponse.next();
+  }
+
+  if (
+    (pathname === '/run' || pathname === '/en/run' || pathname === '/es/run') &&
+    request.nextUrl.searchParams.get('go') === '1'
+  ) {
+    const data = await loadRunEvents(request.nextUrl.searchParams.get('mock') ?? undefined);
+    const signupUrl = signupUrlForRedirect(data);
+    if (signupUrl) return NextResponse.redirect(signupUrl);
   }
 
   const segments = pathname.split('/').filter(Boolean);
