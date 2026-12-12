@@ -10,6 +10,10 @@ const TAG_MAX_LEN = 128;
 const MUNDIAL_5K_SOURCE = 'mundial_5K';
 const LA_BANDERA_HOUSTON_SOURCE = 'la_bandera_houston';
 const RUN_CLUB_214_SOURCE = '214runclub';
+const BMW_SHAKEOUT_RUN_SOURCE = 'bmw_shakeout_run';
+
+/** Sources recorded as the consent "source" on Klaviyo's subscription record. */
+const CUSTOM_CONSENT_SOURCES = new Set([RUN_CLUB_214_SOURCE, BMW_SHAKEOUT_RUN_SOURCE]);
 
 function resolveSubscribeListId(source: string, defaultListId: string): string {
   if (source === MUNDIAL_5K_SOURCE) {
@@ -20,6 +24,9 @@ function resolveSubscribeListId(source: string, defaultListId: string): string {
   }
   if (source === RUN_CLUB_214_SOURCE) {
     return process.env.KLAVIYO_LIST_ID_214RUNCLUB ?? 'WSxxbJ';
+  }
+  if (source === BMW_SHAKEOUT_RUN_SOURCE) {
+    return process.env.KLAVIYO_LIST_ID_BMW_SHAKEOUT_RUN ?? 'RhsB3G';
   }
   return defaultListId;
 }
@@ -376,7 +383,7 @@ export async function POST(req: NextRequest) {
     await subscribeProfilesToMarketing(email, listId, {
       phone: phoneForKlaviyo,
       smsOptIn,
-      customSource: properties.source === RUN_CLUB_214_SOURCE ? RUN_CLUB_214_SOURCE : undefined,
+      customSource: CUSTOM_CONSENT_SOURCES.has(properties.source) ? properties.source : undefined,
     });
     await createTouchpointEvent({
       email,

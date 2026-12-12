@@ -16,7 +16,7 @@ function InstagramIcon() {
 }
 
 const SHOP_URL =
-  'https://sisepuede1.myshopify.com/products/hydration-drink-lime-flavor-si-se?utm_source=qr&utm_medium=popup&utm_campaign=214runclub';
+  'https://sisepuede1.myshopify.com/products/hydration-drink-lime-flavor-si-se?utm_source=qr&utm_medium=popup&utm_campaign=bmw_shakeout_run';
 
 type PageProps = { params: Promise<{ locale: string }> };
 
@@ -74,7 +74,7 @@ export default async function PhotosPage({ params }: PageProps) {
             style={{ background: 'var(--surface)' }}
           >
             <SignupGate
-              source="214runclub"
+              source="bmw_shakeout_run"
               signupPhase="event_day"
               intro={m.photosPage.subtitle}
               submitLabel={m.photosPage.cta}
