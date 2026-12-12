@@ -65,7 +65,8 @@ const messagesEn = {
   },
   photosPage: {
     title: 'Thanks for running with us.',
-    headlineNote: 'See you at the BMW Marathon. Run it strong. Si se puede.',
+    headlineNote: 'See you at the BMW Marathon. Run it strong.',
+    headlineTag: 'Si se puede.',
     subtitle:
       'Tap in for the next runs, drops, and first word when we show up. SISE is available now.',
     imageAlt: 'La Bandera Houston event highlight',
@@ -319,7 +320,8 @@ const messagesEs = {
   },
   photosPage: {
     title: 'Gracias por correr con nosotros.',
-    headlineNote: 'Nos vemos en el BMW Marathon. Córrelo con todo. Sí se puede.',
+    headlineNote: 'Nos vemos en el BMW Marathon. Córrelo con todo.',
+    headlineTag: 'Sí se puede.',
     subtitle:
       'Conéctate para las próximas carreras, los lanzamientos y para enterarte primero cuando aparezcamos. SISE ya está disponible.',
     imageAlt: 'Momento destacado de La Bandera Houston',

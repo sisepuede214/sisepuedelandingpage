@@ -24,6 +24,7 @@ type SignupGateProps = {
   };
   gateCopy?: {
     title: string;
+    subtitle?: string;
     body?: string;
     subnote: string;
   };
@@ -118,6 +119,7 @@ export function SignupGate({
         source={source}
         signupPhase={signupPhase}
         successTitle={gateCopy?.title}
+        successSubtitle={gateCopy?.subtitle}
         successNote={gateCopy?.subnote}
         intro={intro}
         submitLabel={submitLabel}
@@ -132,6 +134,7 @@ export function SignupGate({
         source={source}
         signupPhase={signupPhase}
         successTitle={gateCopy?.title}
+        successSubtitle={gateCopy?.subtitle}
         successNote={gateCopy?.subnote}
         intro={intro}
         submitLabel={submitLabel}
@@ -148,6 +151,14 @@ export function SignupGate({
       >
         {gate.title}
       </p>
+      {'subtitle' in gate && gate.subtitle ? (
+        <p
+          className="-mt-2 text-2xl uppercase tracking-wide"
+          style={{ fontFamily: 'var(--font-display)', color: 'var(--foreground)' }}
+        >
+          {gate.subtitle}
+        </p>
+      ) : null}
       <div className="flex flex-col gap-2">
         {gate.body ? (
           <p className="text-sm leading-relaxed" style={{ color: 'var(--foreground)' }}>

@@ -18,6 +18,7 @@ type SignupFormProps = {
   source?: string;
   signupPhase?: string;
   successTitle?: string;
+  successSubtitle?: string;
   successNote?: string;
   intro?: string;
   submitLabel?: string;
@@ -28,6 +29,7 @@ export function SignupForm({
   source,
   signupPhase,
   successTitle,
+  successSubtitle,
   successNote,
   intro,
   submitLabel,
@@ -164,6 +166,14 @@ export function SignupForm({
         >
           {successTitle ?? m.signupForm.successTitle}
         </p>
+        {successSubtitle ? (
+          <p
+            className="-mt-3 text-2xl uppercase tracking-wide"
+            style={{ fontFamily: 'var(--font-display)', color: 'var(--foreground)' }}
+          >
+            {successSubtitle}
+          </p>
+        ) : null}
         {successNote ? (
           <p className="text-xs uppercase tracking-widest" style={{ color: 'var(--muted)' }}>
             {successNote}

@@ -45,7 +45,7 @@ export default async function PhotosPage({ params }: PageProps) {
       </nav>
 
       <main className="flex-1 flex flex-col items-center px-6 pt-2 pb-10 w-full">
-        <div className="w-full max-w-xl flex flex-col items-center text-center gap-5 mb-8">
+        <div className="w-full max-w-xl flex flex-col items-center text-center gap-8 mb-2">
           <Image
             src="/SISELOGOblack.png"
             alt="SISE logo"
@@ -54,14 +54,10 @@ export default async function PhotosPage({ params }: PageProps) {
             className="w-56 sm:w-64 h-auto"
             priority
           />
-          <h1
-            className="text-4xl sm:text-5xl uppercase tracking-wide leading-tight"
-            style={{ fontFamily: 'var(--font-display)', color: 'var(--foreground)' }}
-          >
-            {m.photosPage.title}
-          </h1>
           <p className="text-sm sm:text-base leading-relaxed max-w-md" style={{ color: 'var(--muted)' }}>
             {m.photosPage.headlineNote}
+            <br />
+            {m.photosPage.headlineTag}
           </p>
         </div>
 
@@ -93,7 +89,8 @@ export default async function PhotosPage({ params }: PageProps) {
                 cta: m.photosPage.shopCta,
               }}
               gateCopy={{
-                title: m.photosPage.gateTitle,
+                title: m.photosPage.title,
+                subtitle: m.photosPage.gateTitle,
                 subnote: m.photosPage.gateSubnote,
               }}
             />
