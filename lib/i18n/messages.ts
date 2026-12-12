@@ -64,7 +64,8 @@ const messagesEn = {
     gateSubnote: "We'll keep you posted first.",
   },
   photosPage: {
-    title: 'La Bandera Houston',
+    title: 'Thanks for running with us.',
+    headlineNote: 'See you at the BMW Marathon. Run it strong. Si se puede.',
     subtitle:
       'Tap in for the next runs, drops, and first word when we show up. SISE is available now.',
     imageAlt: 'La Bandera Houston event highlight',
@@ -317,7 +318,8 @@ const messagesEs = {
     gateSubnote: 'Te avisamos primero.',
   },
   photosPage: {
-    title: 'La Bandera Houston',
+    title: 'Gracias por correr con nosotros.',
+    headlineNote: 'Nos vemos en el BMW Marathon. Córrelo con todo. Sí se puede.',
     subtitle:
       'Conéctate para las próximas carreras, los lanzamientos y para enterarte primero cuando aparezcamos. SISE ya está disponible.',
     imageAlt: 'Momento destacado de La Bandera Houston',
